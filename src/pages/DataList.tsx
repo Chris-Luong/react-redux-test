@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { RootState } from "../store";
+import { RootState, AppDispatch } from "../store";
 import {
   fetchItems,
   deleteItem,
@@ -38,7 +38,7 @@ import {
 } from "@mui/icons-material";
 
 const DataList: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { items, loading, error, filters } = useSelector(
     (state: RootState) => state.data
   );

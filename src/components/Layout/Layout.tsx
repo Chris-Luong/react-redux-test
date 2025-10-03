@@ -17,7 +17,7 @@ import {
   List as ListIcon,
 } from "@mui/icons-material";
 import { useSelector, useDispatch } from "react-redux";
-import { RootState } from "../../store";
+import { RootState, AppDispatch } from "../../store";
 import { toggleSidebar } from "../../store/slices/uiSlice";
 import { Link, useLocation } from "react-router-dom";
 
@@ -26,7 +26,7 @@ interface LayoutProps {
 }
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { sidebarOpen } = useSelector((state: RootState) => state.ui);
   const location = useLocation();
 

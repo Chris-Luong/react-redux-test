@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { RootState } from "../store";
+import { RootState, AppDispatch } from "../store";
 import { fetchItems } from "../store/slices/dataSlice";
 import {
   Grid,
@@ -16,7 +16,7 @@ import {
 import { Link as RouterLink } from "react-router-dom";
 
 const Dashboard: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { items, loading, error } = useSelector(
     (state: RootState) => state.data
   );

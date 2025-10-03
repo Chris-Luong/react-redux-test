@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { RootState } from "../store";
+import { RootState, AppDispatch } from "../store";
 import { createItem, updateItem, fetchItems } from "../store/slices/dataSlice";
 import {
   Box,
@@ -13,6 +13,7 @@ import {
   FormControl,
   InputLabel,
   Select,
+  SelectChangeEvent,
   MenuItem,
   Alert,
   CircularProgress,
@@ -22,7 +23,7 @@ import {
 const DataForm: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const isEdit = Boolean(id);
   const { items, loading, error } = useSelector(
     (state: RootState) => state.data
@@ -54,9 +55,11 @@ const DataForm: React.FC = () => {
   }, [isEdit, id, items, dispatch]);
 
   const handleInputChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    e:
+      | React.ChangeEvent<
+          HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+        >
+      | SelectChangeEvent<"pending" | "active" | "inactive">
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -121,9 +124,6 @@ const DataForm: React.FC = () => {
         await dispatch(
           createItem({
             ...formData,
-            id: Date.now().toString(),
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
           })
         ).unwrap();
       }
